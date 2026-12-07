@@ -1,0 +1,8 @@
+# Core engine + tests work on Python 3.10 - 3.13+
+numpy>=1.24.0
+pytest>=8.0.0
+
+# Webcam prototype dependencies:
+# NOTE: MediaPipe PyPI wheels on Windows currently require Python 3.10 - 3.12 (not 3.13).
+mediapipe>=0.10.14; python_version < "3.13"
+opencv-python>=4.9.0

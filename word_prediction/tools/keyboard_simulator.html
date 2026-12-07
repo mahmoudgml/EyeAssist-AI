@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EyeAssist — Word Prediction Keyboard Simulator (Temp Test Tool)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --phone-bg: #1e293b;
+      --surface: #0b1220;
+      --card: #263348;
+      --card-hover: #334561;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 12px;
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: 460px;
+      background: var(--phone-bg);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .subtitle {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge.h4 { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.4); }
+    .badge.fallback { background: rgba(245, 158, 11, 0.16); color: #fde68a; border-color: rgba(245, 158, 11, 0.4); }
+    .badge.error { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+    .badge.loading { background: rgba(56, 189, 248, 0.16); color: #bae6fd; border-color: rgba(56, 189, 248, 0.4); }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .input-sm, .select-sm {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      outline: none;
+    }
+    .input-sm:focus, .select-sm:focus { border-color: var(--accent); }
+    .btn-sm {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sm:hover { background: var(--card-hover); }
+
+    .text-box {
+      width: 100%;
+      min-height: 112px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 20px;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+    .text-box:focus { border-color: var(--accent); }
+
+    .action-bar {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 8px;
+    }
+    .action-btn {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .action-btn.primary {
+      background: var(--accent-dark);
+      border-color: var(--accent);
+    }
+    .action-btn:hover { filter: brightness(1.1); }
+
+    .suggestion-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      min-height: 54px;
+    }
+    .sugg-btn {
+      background: #172554;
+      color: #e0f2fe;
+      border: 1.5px solid #2563eb;
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform 0.06s ease, background 0.12s ease;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sugg-btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .sugg-btn:active { transform: scale(0.97); }
+    .sugg-btn.personal { background: #14532d; border-color: #22c55e; color: #dcfce7; }
+    .sugg-src {
+      font-size: 9px;
+      font-weight: 500;
+      color: #93c5fd;
+      opacity: 0.9;
+    }
+    .sugg-btn.personal .sugg-src { color: #86efac; }
+    .sugg-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 14px 8px;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    .keyboard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      user-select: none;
+    }
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+    }
+    .key {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .key:hover { background: var(--card-hover); }
+    .key:active { background: var(--accent-dark); }
+    .key.wide { flex: 1.6; font-size: 12px; }
+    .key.space { flex: 4; font-size: 12px; color: var(--muted); }
+
+    .meta-bar {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      word-break: break-word;
+    }
+    .err-banner {
+      display: none;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="phone-frame">
+    <div class="header">
+      <div>
+        <div class="title">EyeAssist Keyboard Simulator</div>
+        <div class="subtitle">Temporary Local API Test UI &bull; No Mock Predictions</div>
+      </div>
+      <span id="modelBadge" class="badge loading">Checking API...</span>
+    </div>
+
+    <div class="controls-row">
+      <input id="patientId" class="input-sm" type="text" value="patient_01" placeholder="Patient ID (blank = anonymous)" title="Isolated personalization user_id" />
+      <select id="langHint" class="select-sm" title="Language hint">
+        <option value="auto" selected>Hint: Auto</option>
+        <option value="ar">Hint: AR</option>
+        <option value="en">Hint: EN</option>
+      </select>
+      <button id="refreshHealthBtn" class="btn-sm" type="button">Check Health</button>
+    </div>
+
+    <textarea
+      id="textInput"
+      class="text-box"
+      dir="auto"
+      placeholder="Type in Arabic, English, or mixed... (or use the keyboard below)"
+      autocomplete="off"
+      spellcheck="false"
+    ></textarea>
+
+    <div id="errBanner" class="err-banner"></div>
+
+    <!-- Top 4 Suggestions Bar -->
+    <div id="suggestionBar" class="suggestion-bar">
+      <div class="sugg-empty">Waiting for live API suggestions...</div>
+    </div>
+
+    <div class="action-bar">
+      <button id="speakLearnBtn" class="action-btn primary" type="button">Speak &amp; Learn</button>
+      <button id="clearBtn" class="action-btn" type="button">Clear Text</button>
+      <button id="kbToggleBtn" class="action-btn" type="button">KB: EN / عربي</button>
+    </div>
+
+    <!-- Mobile-style On-Screen Keyboard -->
+    <div id="keyboard" class="keyboard"></div>
+
+    <div class="meta-bar">
+      <div><strong>API:</strong> <span id="apiUrlLabel">http://127.0.0.1:8000</span> &bull; <strong>Model:</strong> <span id="modelIdLabel">—</span></div>
+      <div id="telemetryLabel">Mode: — | Lang: — | Latency: — | Status: idle</div>
+    </div>
+  </main>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:8000";
+    const DEBOUNCE_MS = 120;
+
+    const textInput = document.getElementById("textInput");
+    const patientIdInput = document.getElementById("patientId");
+    const langHintSelect = document.getElementById("langHint");
+    const suggestionBar = document.getElementById("suggestionBar");
+    const modelBadge = document.getElementById("modelBadge");
+    const modelIdLabel = document.getElementById("modelIdLabel");
+    const telemetryLabel = document.getElementById("telemetryLabel");
+    const errBanner = document.getElementById("errBanner");
+    const keyboardEl = document.getElementById("keyboard");
+
+    let debounceTimer = null;
+    let activeController = null;
+    let kbLayout = "en";
+
+    const LAYOUTS = {
+      en: [
+        ["q","w","e","r","t","y","u","i","o","p"],
+        ["a","s","d","f","g","h","j","k","l"],
+        ["z","x","c","v","b","n","m","⌫"],
+      ],
+      ar: [
+        ["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج"],
+        ["ش","س","ي","ب","ل","ا","ت","ن","م","ك","ط"],
+        ["ئ","ء","ؤ","ر","لا","ى","ة","و","ز","ظ","⌫"],
+      ],
+    };
+
+    function showError(msg) {
+      if (!msg) {
+        errBanner.style.display = "none";
+        errBanner.textContent = "";
+      } else {
+        errBanner.style.display = "block";
+        errBanner.textContent = msg;
+      }
+    }
+
+    async function checkHealth() {
+      modelBadge.className = "badge loading";
+      modelBadge.textContent = "Checking API...";
+      try {
+        const res = await fetch(`${API_BASE}/api/v1/health`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        modelIdLabel.textContent = data.model_id || "unknown";
+        if (data.neural_loaded) {
+          modelBadge.className = "badge h4";
+          modelBadge.textContent = "H4 Neural Active";
+        } else {
+          modelBadge.className = "badge fallback";
+          modelBadge.textContent = "Fallback Mode";
+        }
+        showError("");
+      } catch (err) {
+        modelBadge.className = "badge error";
+        modelBadge.textContent = "API Offline";
+        modelIdLabel.textContent = "unreachable";
+        showError(`Cannot reach ${API_BASE}/api/v1/health (${err.message}). Make sure the local FastAPI server is running.`);
+      }
+    }
+
+    function renderSuggestions(suggestions) {
+      suggestionBar.innerHTML = "";
+      if (!suggestions || suggestions.length === 0) {
+        const div = document.createElement("div");
+        div.className = "sugg-empty";
+        div.textContent = "No suggestions returned for current input.";
+        suggestionBar.appendChild(div);
+        return;
+      }
+      suggestions.slice(0, 4).forEach((s) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sugg-btn" + (s.source === "user_history" ? " personal" : "");
+        btn.title = `source=${s.source} | replace_length=${s.replace_length} | score=${s.score}`;
+        btn.innerHTML = `<span>${escapeHtml(s.text)}</span><span class="sugg-src">${escapeHtml(s.source)}</span>`;
+        btn.addEventListener("click", () => applySuggestion(s));
+        suggestionBar.appendChild(btn);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function applySuggestion(s) {
+      const cur = textInput.value;
+      const keep = Math.max(0, cur.length - (s.replace_length || 0));
+      textInput.value = cur.slice(0, keep) + (s.insert_text || (s.text + " "));
+      textInput.focus();
+      requestPredictions(true);
+    }
+
+    async function requestPredictions(immediate = false) {
+      clearTimeout(debounceTimer);
+      const run = async () => {
+        if (activeController) activeController.abort();
+        activeController = new AbortController();
+
+        const userId = patientIdInput.value.trim();
+        const payload = {
+          text: textInput.value,
+          max_suggestions: 4,
+          language_hint: langHintSelect.value,
+        };
+        if (userId) payload.user_id = userId;
+
+        telemetryLabel.textContent = "Loading predictions from local API...";
+        const t0 = performance.now();
+        try {
+          const res = await fetch(`${API_BASE}/api/v1/predict`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: activeController.signal,
+          });
+          const rtt = (performance.now() - t0).toFixed(1);
+          if (!res.ok) {
+            const errBody = await res.text();
+            throw new Error(`HTTP ${res.status}: ${errBody}`);
+          }
+          const data = await res.json();
+          showError("");
+          renderSuggestions(data.suggestions);
+          telemetryLabel.textContent =
+            `Mode: ${data.prediction_mode} | Lang: ${data.detected_language} -> ${data.target_language} | ` +
+            `API: ${data.latency_ms}ms (RTT: ${rtt}ms) | Fallback: ${data.fallback_used}`;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+          showError(`Prediction error: ${err.message}`);
+          telemetryLabel.textContent = "Status: API error";
+        }
+      };
+
+      if (immediate) run();
+      else debounceTimer = setTimeout(run, DEBOUNCE_MS);
+    }
+
+    async function speakAndLearn() {
+      const text = textInput.value.trim();
+      if (!text) return;
+
+      // Optional browser TTS preview
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = /[\u0600-\u06FF]/.test(text) ? "ar-EG" : "en-US";
+        window.speechSynthesis.speak(utter);
+      }
+
+      const userId = patientIdInput.value.trim();
+      if (!userId) {
+        telemetryLabel.textContent = "Spoken (set a Patient ID to save personalization).";
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/api/v1/personalization/learn`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: userId, text, selected_suggestion: true }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        showError("");
+        telemetryLabel.textContent = `Learned ${data.tokens_learned} tokens for patient '${data.user_id}'.`;
+      } catch (err) {
+        showError(`Personalization learn failed: ${err.message}`);
+      }
+    }
+
+    function renderKeyboard() {
+      keyboardEl.innerHTML = "";
+      LAYOUTS[kbLayout].forEach((row) => {
+        const rowEl = document.createElement("div");
+        rowEl.className = "kb-row";
+        row.forEach((k) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "key" + (k === "⌫" ? " wide" : "");
+          btn.textContent = k;
+          btn.addEventListener("click", () => {
+            if (k === "⌫") {
+              textInput.value = textInput.value.slice(0, -1);
+            } else {
+              textInput.value += k;
+            }
+            textInput.focus();
+            requestPredictions(false);
+          });
+          rowEl.appendChild(btn);
+        });
+        keyboardEl.appendChild(rowEl);
+      });
+
+      const bottom = document.createElement("div");
+      bottom.className = "kb-row";
+      const switchBtn = document.createElement("button");
+      switchBtn.type = "button";
+      switchBtn.className = "key wide";
+      switchBtn.textContent = kbLayout === "en" ? "عربي" : "EN";
+      switchBtn.addEventListener("click", () => {
+        kbLayout = kbLayout === "en" ? "ar" : "en";
+        renderKeyboard();
+      });
+
+      const spaceBtn = document.createElement("button");
+      spaceBtn.type = "button";
+      spaceBtn.className = "key space";
+      spaceBtn.textContent = "Space";
+      spaceBtn.addEventListener("click", () => {
+        textInput.value += " ";
+        textInput.focus();
+        requestPredictions(true);
+      });
+
+      bottom.appendChild(switchBtn);
+      bottom.appendChild(spaceBtn);
+      keyboardEl.appendChild(bottom);
+    }
+
+    textInput.addEventListener("input", () => requestPredictions(false));
+    langHintSelect.addEventListener("change", () => requestPredictions(true));
+    patientIdInput.addEventListener("change", () => requestPredictions(true));
+    document.getElementById("refreshHealthBtn").addEventListener("click", checkHealth);
+    document.getElementById("speakLearnBtn").addEventListener("click", speakAndLearn);
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      textInput.value = "";
+      textInput.focus();
+      requestPredictions(true);
+    });
+    document.getElementById("kbToggleBtn").addEventListener("click", () => {
+      kbLayout = kbLayout === "en" ? "ar" : "en";
+      renderKeyboard();
+    });
+
+    renderKeyboard();
+    checkHealth().then(() => requestPredictions(true));
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+name: eye_assist_gaze
+description: >-
+  EyeAssist Phase 1 modular on-device eye-gaze tracking plugin powered by
+  MediaPipe Face Landmarker with personalized Ridge calibration and One-Euro smoothing.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.eyeassist.gaze
+        pluginClass: EyeAssistGazePlugin
+      ios:
+        pluginClass: EyeAssistGazePlugin

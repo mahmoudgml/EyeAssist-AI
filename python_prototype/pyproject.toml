@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eye-assist-gaze"
+version = "0.1.0"
+description = "EyeAssist Phase 1: Modular on-device eye-gaze tracking, calibration, and smoothing engine."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+webcam = [
+    "mediapipe>=0.10.14",
+    "opencv-python>=4.9.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

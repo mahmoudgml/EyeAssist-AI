@@ -1,0 +1,516 @@
+{
+  "model_id": "hybrid(Qwen/Qwen2.5-0.5B@060db649+wordfreq_plus_aac)",
+  "overall": {
+    "count": 120,
+    "recall_at_4": 0.7333,
+    "mrr_at_4": 0.6278,
+    "strict_recall_at_4": 0.625,
+    "strict_mrr_at_4": 0.5271,
+    "mean_latency_ms": 271.64
+  },
+  "latency_ms": {
+    "p50": 248.94,
+    "p95": 427.85,
+    "mean": 271.64,
+    "max": 556.99
+  },
+  "resources": {
+    "rss_mb_total": 2513.53,
+    "rss_mb_model_delta": 2481.48,
+    "disk_footprint_mb": 953.28
+  },
+  "per_slice": {
+    "en_next_word": {
+      "count": 20,
+      "recall_at_4": 0.95,
+      "mrr_at_4": 0.8125,
+      "strict_recall_at_4": 0.85,
+      "strict_mrr_at_4": 0.6875,
+      "mean_latency_ms": 245.72
+    },
+    "ar_next_word": {
+      "count": 20,
+      "recall_at_4": 0.3,
+      "mrr_at_4": 0.2625,
+      "strict_recall_at_4": 0.2,
+      "strict_mrr_at_4": 0.1625,
+      "mean_latency_ms": 276.68
+    },
+    "en_prefix": {
+      "count": 20,
+      "recall_at_4": 0.95,
+      "mrr_at_4": 0.8542,
+      "strict_recall_at_4": 0.9,
+      "strict_mrr_at_4": 0.8,
+      "mean_latency_ms": 203.17
+    },
+    "ar_prefix": {
+      "count": 20,
+      "recall_at_4": 0.8,
+      "mrr_at_4": 0.7667,
+      "strict_recall_at_4": 0.8,
+      "strict_mrr_at_4": 0.7667,
+      "mean_latency_ms": 314.66
+    },
+    "mixed_code_switch": {
+      "count": 20,
+      "recall_at_4": 0.75,
+      "mrr_at_4": 0.5792,
+      "strict_recall_at_4": 0.65,
+      "strict_mrr_at_4": 0.4792,
+      "mean_latency_ms": 264.28
+    },
+    "aac_daily": {
+      "count": 20,
+      "recall_at_4": 0.65,
+      "mrr_at_4": 0.4917,
+      "strict_recall_at_4": 0.35,
+      "strict_mrr_at_4": 0.2667,
+      "mean_latency_ms": 325.33
+    }
+  },
+  "personalization": {
+    "cases": 4,
+    "cold_recall_at_4": 0.25,
+    "learned_recall_at_4": 0.75,
+    "isolation_leaks": 0
+  },
+  "metadata": {
+    "candidate": "H1_qwen2_5_0_5b",
+    "offline_verified": true,
+    "repo_id": "Qwen/Qwen2.5-0.5B",
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "license": "Apache-2.0",
+    "cold_load_seconds": 48.55
+  },
+  "sample_diagnostics": [
+    {
+      "id": "en_nw_01",
+      "slice": "en_next_word",
+      "text": "She forgot her umbrella when it started to ",
+      "expected": [
+        "rain",
+        "pour"
+      ],
+      "predicted": [
+        "rain",
+        "the",
+        "is",
+        "my"
+      ],
+      "hit": true,
+      "latency_ms": 241.5
+    },
+    {
+      "id": "en_nw_02",
+      "slice": "en_next_word",
+      "text": "I left my house keys on the kitchen ",
+      "expected": [
+        "table",
+        "counter"
+      ],
+      "predicted": [
+        "table",
+        "counter",
+        "feel",
+        "please"
+      ],
+      "hit": true,
+      "latency_ms": 230.78
+    },
+    {
+      "id": "en_nw_03",
+      "slice": "en_next_word",
+      "text": "Could you please lower the television ",
+      "expected": [
+        "volume",
+        "sound"
+      ],
+      "predicted": [
+        "to",
+        "volume",
+        "in",
+        "on"
+      ],
+      "hit": true,
+      "latency_ms": 231.08
+    },
+    {
+      "id": "en_nw_04",
+      "slice": "en_next_word",
+      "text": "We missed the last train so we took a ",
+      "expected": [
+        "taxi",
+        "bus",
+        "cab"
+      ],
+      "predicted": [
+        "bus",
+        "taxi",
+        "cab",
+        "car"
+      ],
+      "hit": true,
+      "latency_ms": 236.83
+    },
+    {
+      "id": "en_nw_05",
+      "slice": "en_next_word",
+      "text": "Before going to bed I always brush my ",
+      "expected": [
+        "teeth",
+        "hair"
+      ],
+      "predicted": [
+        "teeth",
+        "the",
+        "to",
+        "you"
+      ],
+      "hit": true,
+      "latency_ms": 235.08
+    },
+    {
+      "id": "en_nw_06",
+      "slice": "en_next_word",
+      "text": "The soup is too hot so let it cool ",
+      "expected": [
+        "down",
+        "off",
+        "first"
+      ],
+      "predicted": [
+        "for",
+        "down",
+        "to",
+        "a"
+      ],
+      "hit": true,
+      "latency_ms": 236.72
+    },
+    {
+      "id": "en_nw_07",
+      "slice": "en_next_word",
+      "text": "My phone battery is almost ",
+      "expected": [
+        "dead",
+        "empty",
+        "low",
+        "gone"
+      ],
+      "predicted": [
+        "dead",
+        "completely",
+        "empty",
+        "flat"
+      ],
+      "hit": true,
+      "latency_ms": 235.72
+    },
+    {
+      "id": "en_nw_08",
+      "slice": "en_next_word",
+      "text": "Thank you so much for all your ",
+      "expected": [
+        "help",
+        "support",
+        "time",
+        "kindness"
+      ],
+      "predicted": [
+        "help",
+        "support",
+        "hard",
+        "kind"
+      ],
+      "hit": true,
+      "latency_ms": 268.15
+    },
+    {
+      "id": "en_nw_09",
+      "slice": "en_next_word",
+      "text": "What day of the week is ",
+      "expected": [
+        "it",
+        "today",
+        "tomorrow"
+      ],
+      "predicted": [
+        "the",
+        "it",
+        "February",
+        "a"
+      ],
+      "hit": true,
+      "latency_ms": 234.2
+    },
+    {
+      "id": "en_nw_10",
+      "slice": "en_next_word",
+      "text": "He put on his coat because it was freezing ",
+      "expected": [
+        "outside",
+        "cold"
+      ],
+      "predicted": [
+        "outside",
+        "in",
+        "cold",
+        "out"
+      ],
+      "hit": true,
+      "latency_ms": 271.64
+    },
+    {
+      "id": "en_nw_11",
+      "slice": "en_next_word",
+      "text": "Please remind me to charge my ",
+      "expected": [
+        "phone",
+        "tablet",
+        "laptop",
+        "battery"
+      ],
+      "predicted": [
+        "phone",
+        "iPhone",
+        "mobile",
+        "car"
+      ],
+      "hit": true,
+      "latency_ms": 263.66
+    },
+    {
+      "id": "en_nw_12",
+      "slice": "en_next_word",
+      "text": "I cannot read the screen without my ",
+      "expected": [
+        "glasses"
+      ],
+      "predicted": [
+        "phone",
+        "mouse",
+        "keyboard",
+        "screen"
+      ],
+      "hit": false,
+      "latency_ms": 279.95
+    },
+    {
+      "id": "en_nw_13",
+      "slice": "en_next_word",
+      "text": "Let me know when you arrive at the ",
+      "expected": [
+        "hospital",
+        "house",
+        "station",
+        "airport",
+        "door"
+      ],
+      "predicted": [
+        "station",
+        "airport",
+        "office",
+        "meeting"
+      ],
+      "hit": true,
+      "latency_ms": 278.03
+    },
+    {
+      "id": "en_nw_14",
+      "slice": "en_next_word",
+      "text": "Would you like a cup of hot ",
+      "expected": [
+        "tea",
+        "coffee",
+        "water",
+        "chocolate"
+      ],
+      "predicted": [
+        "coffee",
+        "tea",
+        "chocolate",
+        "water"
+      ],
+      "hit": true,
+      "latency_ms": 234.18
+    },
+    {
+      "id": "en_nw_15",
+      "slice": "en_next_word",
+      "text": "It has been a very long and tiring ",
+      "expected": [
+        "day",
+        "week",
+        "night"
+      ],
+      "predicted": [
+        "day",
+        "week",
+        "time",
+        "journey"
+      ],
+      "hit": true,
+      "latency_ms": 248.28
+    },
+    {
+      "id": "en_nw_16",
+      "slice": "en_next_word",
+      "text": "Please knock before you open the ",
+      "expected": [
+        "door"
+      ],
+      "predicted": [
+        "door",
+        "window",
+        "doors",
+        "is"
+      ],
+      "hit": true,
+      "latency_ms": 248.95
+    },
+    {
+      "id": "en_nw_17",
+      "slice": "en_next_word",
+      "text": "I did not sleep well last ",
+      "expected": [
+        "night"
+      ],
+      "predicted": [
+        "night",
+        "feel",
+        "please",
+        "need"
+      ],
+      "hit": true,
+      "latency_ms": 240.93
+    },
+    {
+      "id": "en_nw_18",
+      "slice": "en_next_word",
+      "text": "Can you pass me a glass of ",
+      "expected": [
+        "water",
+        "juice",
+        "milk"
+      ],
+      "predicted": [
+        "water",
+        "wine",
+        "cold",
+        "red"
+      ],
+      "hit": true,
+      "latency_ms": 232.08
+    },
+    {
+      "id": "ar_nw_01",
+      "slice": "ar_next_word",
+      "text": "نسيت المفاتيح على الطاولة في ",
+      "expected": [
+        "المطبخ",
+        "البيت",
+        "الغرفة",
+        "الصالة"
+      ],
+      "predicted": [
+        "ال",
+        "ظهري",
+        "وقت",
+        "من"
+      ],
+      "hit": false,
+      "latency_ms": 359.64
+    },
+    {
+      "id": "ar_nw_02",
+      "slice": "ar_next_word",
+      "text": "الطفل نام بدري لأنه كان ",
+      "expected": [
+        "تعبان",
+        "نعسان",
+        "مرهق",
+        "متعب"
+      ],
+      "predicted": [
+        "في",
+        "من",
+        "مع",
+        "على"
+      ],
+      "hit": false,
+      "latency_ms": 247.88
+    },
+    {
+      "id": "ar_nw_03",
+      "slice": "ar_next_word",
+      "text": "الجو ممطر جداً في ",
+      "expected": [
+        "الخارج",
+        "الشارع",
+        "الشتاء"
+      ],
+      "predicted": [
+        "ظهري",
+        "ال",
+        "من",
+        "بعض"
+      ],
+      "hit": false,
+      "latency_ms": 355.08
+    },
+    {
+      "id": "ar_nw_04",
+      "slice": "ar_next_word",
+      "text": "السلام عليكم ورحمة الله ",
+      "expected": [
+        "وبركاته"
+      ],
+      "predicted": [
+        "وبر",
+        "وال",
+        "على",
+        "والبر"
+      ],
+      "hit": false,
+      "latency_ms": 339.46
+    },
+    {
+      "id": "ar_nw_06",
+      "slice": "ar_next_word",
+      "text": "بطارية الهاتف على وشك ",
+      "expected": [
+        "النفاد",
+        "الانتهاء",
+        "تخلص"
+      ],
+      "predicted": [
+        "ال",
+        "الإ",
+        "ان",
+        "إغ"
+      ],
+      "hit": false,
+      "latency_ms": 403.42
+    },
+    {
+      "id": "ar_nw_07",
+      "slice": "ar_next_word",
+      "text": "الطبيب كتب لي وصفة لشراء ",
+      "expected": [
+        "الدواء",
+        "دواء",
+        "العلاج",
+        "علاج"
+      ],
+      "predicted": [
+        "ال",
+        "من",
+        "الأ",
+        "في"
+      ],
+      "hit": false,
+      "latency_ms": 233.91
+    }
+  ]
+}

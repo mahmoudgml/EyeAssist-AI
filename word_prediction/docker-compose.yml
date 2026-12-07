@@ -1,0 +1,18 @@
+services:
+  word-prediction-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: eyeassist-word-prediction
+    ports:
+      - "8000:8000"
+    environment:
+      EYE_ASSIST_PROFILE: ${EYE_ASSIST_PROFILE:-auto}
+      EYE_ASSIST_OFFLINE: ${EYE_ASSIST_OFFLINE:-1}
+      EYE_ASSIST_PREFER_WORDFREQ: ${EYE_ASSIST_PREFER_WORDFREQ:-1}
+      EYE_ASSIST_CACHE_DIR: /app/.cache/hf_models
+      EYE_ASSIST_DB_PATH: /app/runtime_data/personalization.sqlite3
+    volumes:
+      - ./.cache/hf_models:/app/.cache/hf_models
+      - ./runtime_data:/app/runtime_data
+    restart: unless-stopped

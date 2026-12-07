@@ -1,0 +1,35 @@
+{
+  "targetsEvaluated": 12,
+  "screenResolutionPx": {
+    "width": 1920,
+    "height": 1080
+  },
+  "normalizedError": {
+    "mean": 0.100668,
+    "median": 0.092496,
+    "p95": 0.192924,
+    "meanX": 0.044342,
+    "meanY": 0.08709
+  },
+  "pixelError": {
+    "mean": 131.77,
+    "median": 121.03,
+    "p95": 223.42
+  },
+  "fixationStability": {
+    "meanJitterNorm": 0.021611,
+    "meanJitterPx": 27.43
+  },
+  "performance": {
+    "meanFps": 29.99,
+    "meanLatencyMs": 28.17,
+    "p95LatencyMs": 54.08
+  },
+  "deviceInfo": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13",
+    "cameraIndex": 0,
+    "calibrationPoints": 9,
+    "profileVersion": 3
+  }
+}

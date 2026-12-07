@@ -1,0 +1,44 @@
+# Virtual environments
+.venv/
+word_prediction/.venv/
+venv/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Large ML model weights, Hugging Face caches & runtime state (never commit by default)
+word_prediction/.cache/
+word_prediction/runtime_data/
+models/*.task
+!models/face_landmarker.task
+models/*.onnx
+models/*.gguf
+models/*.safetensors
+models/*.bin
+*.sqlite3
+*.db
+
+# Flutter / Mobile build outputs
+flutter_plugin/**/.dart_tool/
+flutter_plugin/**/build/
+flutter_plugin/**/.flutter-plugins*
+flutter_plugin/**/ios/Pods/
+flutter_plugin/**/android/.gradle/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment files
+.env
+.env.*
+!.env.example
